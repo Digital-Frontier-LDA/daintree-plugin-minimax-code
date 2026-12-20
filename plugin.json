@@ -1,11 +1,14 @@
 {
   "$schema": "https://raw.githubusercontent.com/daintreehq/daintree/65dbea3a71e9cf6dc4f312cea5387f400000689e/schemas/plugin.schema.json",
   "name": "digitalfrontier.minimax-code",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "MiniMax Code",
   "description": "Registers the MiniMax Code CLI (mcode) as a launchable agent: the interactive TUI and the headless exec form, each taking its prompt in the CLI's native positional place.",
   "authors": [
-    { "name": "Digital Frontier", "role": "Maintainer" }
+    {
+      "name": "Digital Frontier",
+      "role": "Maintainer"
+    }
   ],
   "engines": {
     "daintree": ">=0.54.0"
@@ -16,25 +19,125 @@
   "contributes": {
     "agents": [
       {
-      "id": "mcode",
-      "name": "MiniMax Code",
-      "command": "mcode",
-      "color": "#6366F1",
-      "iconId": "./icons/mcode.svg",
-      "packages": {
-        "npm": "@minimax-ai/code"
-      },
-      "initialPromptForm": {
-        "interactive": {
-          "args": ["{prompt}"]
+        "id": "mcode",
+        "name": "MiniMax Code",
+        "command": "mcode",
+        "color": "#6366F1",
+        "iconId": "./icons/mcode.svg",
+        "packages": {
+          "npm": "@minimax-ai/code"
         },
-        "headless": {
-          "args": ["{prompt}"],
-          "subcommand": { "name": "exec", "replaces": "exec" },
-          "caveat": "exits-after-reply"
+        "initialPromptForm": {
+          "interactive": {
+            "args": [
+              "{prompt}"
+            ]
+          },
+          "headless": {
+            "args": [
+              "{prompt}"
+            ],
+            "subcommand": {
+              "name": "exec",
+              "replaces": "exec"
+            },
+            "caveat": "exits-after-reply"
+          }
         }
       }
-    }
+    ],
+    "recipes": [
+      {
+        "id": "probe",
+        "name": "Factory [minimax-code]: Probe: brownfield DoD state",
+        "showInEmptyState": true,
+        "terminals": [
+          {
+            "type": "terminal",
+            "title": "factory minimax-code probe",
+            "command": "harness2-factory probe --only minimax-code",
+            "exitBehavior": "keep"
+          }
+        ]
+      },
+      {
+        "id": "local",
+        "name": "Factory [minimax-code]: Local: pack+icon+install+preset+issue",
+        "showInEmptyState": false,
+        "terminals": [
+          {
+            "type": "terminal",
+            "title": "factory minimax-code local",
+            "command": "harness2-factory local --only minimax-code",
+            "exitBehavior": "keep"
+          }
+        ]
+      },
+      {
+        "id": "publish",
+        "name": "Factory [minimax-code]: Publish: commit+public+release+catalog",
+        "showInEmptyState": false,
+        "terminals": [
+          {
+            "type": "terminal",
+            "title": "factory minimax-code publish",
+            "command": "harness2-factory public --only minimax-code --allow-public",
+            "exitBehavior": "keep"
+          }
+        ]
+      },
+      {
+        "id": "upstream-sync",
+        "name": "Factory [minimax-code]: Upstream-sync: check latest shipped",
+        "showInEmptyState": false,
+        "terminals": [
+          {
+            "type": "terminal",
+            "title": "factory minimax-code upstream-sync",
+            "command": "harness2-factory upstream-sync --only minimax-code",
+            "exitBehavior": "keep"
+          }
+        ]
+      },
+      {
+        "id": "brownfield",
+        "name": "Factory [minimax-code]: Brownfield: doc-vs-code survey + beads grooming",
+        "showInEmptyState": false,
+        "terminals": [
+          {
+            "type": "terminal",
+            "title": "factory minimax-code brownfield",
+            "command": "harness2-factory brownfield run --only minimax-code",
+            "exitBehavior": "keep"
+          }
+        ]
+      },
+      {
+        "id": "release-loop",
+        "name": "Factory [minimax-code]: Release loop: groom->work->merge->cut->cleanup",
+        "showInEmptyState": false,
+        "terminals": [
+          {
+            "type": "terminal",
+            "title": "factory minimax-code release-loop",
+            "command": "harness2-factory release all --only minimax-code --allow-public",
+            "exitBehavior": "keep"
+          }
+        ]
+      },
+      {
+        "id": "report",
+        "name": "Factory [minimax-code]: Fleet report",
+        "showInEmptyState": false,
+        "terminals": [
+          {
+            "type": "terminal",
+            "title": "factory minimax-code report",
+            "command": "harness2-factory report",
+            "exitBehavior": "keep"
+          }
+        ]
+      }
     ]
   }
 }
